@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7edf2">
+<title>Our Little Museum 💗</title>
+<style>
+:root{--ink:#493744;--muted:#927b8b;--paper:#fffafc;--rose:#e9b9ca;--lilac:#d9c9e9;--accent:#b86d91}
+*{box-sizing:border-box}body{margin:0;background:#f8eef3;color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+.screen{min-height:100vh;padding:28px 16px;display:none}.screen.active{display:block}
+.wrap{max-width:760px;margin:auto}.eyebrow{letter-spacing:3px;text-transform:uppercase;font:11px Arial,sans-serif;color:var(--muted)}
+h1,h2,h3,p{font-weight:400}h1{font-size:clamp(36px,8vw,64px);line-height:1.05;margin:12px 0}h2{font-size:clamp(28px,6vw,42px);margin:8px 0 14px}p{line-height:1.7}
+.panel{background:rgba(255,255,255,.82);border:1px solid #efdae4;border-radius:24px;padding:24px;box-shadow:0 18px 50px #8d58721a}
+label{display:block;font:12px Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#8e7182;margin:16px 0 7px}
+input,textarea,select{width:100%;padding:13px 14px;border:1px solid #ead5df;border-radius:12px;background:#fff;color:var(--ink);outline:none}
+textarea{min-height:100px;resize:vertical}.btn{border:0;border-radius:30px;padding:13px 22px;background:var(--ink);color:white;margin-top:18px;box-shadow:0 8px 20px #49374422}.btn.secondary{background:#f2e3eb;color:var(--ink)}.btn.light{background:white;color:var(--ink);border:1px solid #ead5df}
+.center{text-align:center}.hero{min-height:90vh;display:grid;place-items:center;background:radial-gradient(circle at 20% 20%,#fff 0,#f9edf3 42%,#eee3f4 100%);position:relative;overflow:hidden}
+.hero:before,.hero:after{content:"✦";position:absolute;color:#d69ab4;font-size:30px;opacity:.55}.hero:before{top:13%;left:12%}.hero:after{right:12%;bottom:18%}
+.hero-card{max-width:650px;padding:38px 25px;text-align:center}.heart{font-size:34px;color:#c77e9d}.tiny{font:12px Arial,sans-serif;color:var(--muted);letter-spacing:1px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:20px}
+.photo{position:relative;min-height:210px;border-radius:18px;overflow:hidden;background:#eadce5;display:grid;place-items:center}
+.photo img{width:100%;height:260px;object-fit:cover;display:block}.photo .cover{position:absolute;inset:0;background:linear-gradient(145deg,#cba8bf,#8c6f8a);display:grid;place-items:center;color:white;font-size:22px;cursor:pointer}
+.photo small{position:absolute;bottom:10px;left:12px;color:white;background:#382b39a8;padding:5px 9px;border-radius:20px}
+.note{background:#fff;border:1px solid #efdce5;border-radius:16px;padding:18px;text-align:left;cursor:pointer;min-height:85px}.note.open{background:#fff6fa}
+.room{display:none;animation:fade .45s ease}.room.active{display:block}@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.roomhead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:20px}.progress{height:4px;background:#ead9e2;border-radius:8px;overflow:hidden;margin:12px 0 28px}.progress span{display:block;height:100%;background:#b87999;width:0;transition:.3s}
+.envelope{margin:25px auto;width:min(300px,85vw);height:190px;background:#d9b4c8;position:relative;border-radius:8px;display:grid;place-items:center;box-shadow:0 12px 30px #63435822;cursor:pointer}
+.envelope:before{content:"";position:absolute;inset:0;background:#e8cddd;clip-path:polygon(0 0,100% 0,50% 58%)}.seal{z-index:1;background:#a75d82;color:white;border-radius:50%;width:52px;height:52px;display:grid;place-items:center;font-size:22px}
+.letter{display:none;background:#fffdf8;padding:25px;border:1px solid #eadbc8;border-radius:10px;line-height:1.9;white-space:pre-wrap;text-align:left}
+.puzzle{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;max-width:360px;margin:20px auto}.piece{aspect-ratio:1;background:#d8c1ce;display:grid;place-items:center;font:13px Arial;color:#75566a;border-radius:5px;cursor:pointer}
+.promise{padding:13px;border-bottom:1px solid #efdae4;text-align:left}.promise input{width:auto;margin-right:10px}
+.footer{font:11px Arial,sans-serif;color:#a18c99;margin-top:35px}
+@media(max-width:520px){.panel{padding:19px}.screen{padding:18px 12px}.hero-card{padding:26px 15px}}
+</style>
+</head>
+<body>
+<section class="screen active hero" id="setup">
+ <div class="hero-card">
+  <div class="heart">♡ ✦ ♡</div><div class="eyebrow">A little place made with love</div>
+  <h1>Our Little<br><i>Museum</i></h1>
+  <p>Some people become our favourite memories. This little museum is a place to keep them.</p>
+  <div class="panel" style="text-align:left;margin-top:24px">
+   <label>Their name</label><input id="theirName" placeholder="e.g. Ananya">
+   <label>Your name</label><input id="yourName" placeholder="e.g. Jeet">
+   <label>This museum is for</label><select id="relation"><option>My favourite person</option><option>My girlfriend</option><option>My best friend</option><option>Someone special</option></select>
+   <label>First thing they should read</label><input id="opening" placeholder="I made a little world just for you...">
+   <label>Choose your photos (up to 8)</label><input id="photos" type="file" accept="image/*" multiple>
+   <label>Write a little letter</label><textarea id="letterText" maxlength="1000" placeholder="There are so many things I want you to know..."></textarea>
+   <label>Five little reasons / memories (one per line)</label><textarea id="reasons" placeholder="Your smile makes ordinary days brighter&#10;You always make me laugh&#10;..."></textarea>
+   <label>Promises (one per line)</label><textarea id="promises" placeholder="I'll always listen&#10;I'll cheer for you&#10;..."></textarea>
+   <button class="btn" style="width:100%" onclick="buildMuseum()">Create our museum ✨</button>
+  </div>
+  <div class="footer">Made slowly, with care · A gift from one heart to another</div>
+ </div>
+</section>
+
+<section class="screen hero" id="welcome"><div class="hero-card">
+ <div class="eyebrow">A private little world</div><div class="heart">✧</div>
+ <h1 id="welcomeTitle">For you.</h1><p id="welcomeText"></p>
+ <button class="btn" onclick="enterMuseum()">Enter the museum →</button>
+</div></section>
+
+<section class="screen" id="museum">
+ <div class="wrap">
+  <div class="center"><div class="eyebrow">One visitor only</div><h1 id="museumTitle">The Museum of Us</h1><p id="museumSubtitle">Every room holds a little piece of our story.</p></div>
+  <div class="progress"><span id="progress"></span></div>
+  <div class="room active" id="r0"><div class="panel center"><div class="eyebrow">Welcome, dear visitor</div><h2>Come in. ♡</h2><p>This place was made by hand, just for you. Take your time. There is no rush in a place made of memories.</p><button class="btn" onclick="go(1)">Open the first room →</button></div></div>
+  <div class="room" id="r1"><div class="roomhead"><span class="eyebrow">Room 1 · The gallery</span><span class="tiny">01 / 05</span></div><h2>Little moments, kept forever.</h2><p>Tap each picture to uncover it.</p><div class="grid" id="gallery"></div><button class="btn" onclick="go(2)">Keep walking →</button></div>
+  <div class="room" id="r2"><div class="roomhead"><span class="eyebrow">Room 2 · The restoration desk</span><span class="tiny">02 / 05</span></div><h2>A memory in pieces.</h2><p>Tap the tiles to reveal a little surprise.</p><div class="puzzle" id="puzzle"></div><div class="center"><button class="btn secondary" onclick="revealPuzzle()">Show me the whole memory</button></div><button class="btn" onclick="go(3)">Next room →</button></div>
+  <div class="room" id="r3"><div class="roomhead"><span class="eyebrow">Room 3 · The note wall</span><span class="tiny">03 / 05</span></div><h2>Things I never want you to forget.</h2><p>Tap a note. Each one has a reason.</p><div class="grid" id="notes"></div><button class="btn" onclick="go(4)">Read one last thing →</button></div>
+  <div class="room" id="r4"><div class="roomhead"><span class="eyebrow">Room 4 · The reading room</span><span class="tiny">04 / 05</span></div><h2>A letter, sealed just for you.</h2><p>Tap the seal to open your letter.</p><div class="envelope" onclick="openLetter()"><div class="seal">♡</div></div><div class="letter" id="letter"></div><div class="center"><button class="btn" onclick="go(5)">One last room →</button></div></div>
+  <div class="room" id="r5"><div class="roomhead"><span class="eyebrow">Room 5 · Our promises</span><span class="tiny">05 / 05</span></div><h2>Little things we’ll keep choosing.</h2><p>Tick each promise as you read it.</p><div class="panel" id="promiseList"></div><div class="panel center" style="margin-top:18px"><div class="heart">♡ ✦ ♡</div><h2 id="finalTitle">Thank you for being you.</h2><p id="finalText"></p><div class="tiny" id="dateCount"></div></div><div class="center"><button class="btn secondary" onclick="go(0)">Walk through again ↺</button><button class="btn" onclick="window.print()">Save this memory ♡</button></div></div>
+  <div class="footer center">A tiny museum · made with love</div>
+ </div>
+</section>
+<script>
+let data={},photoUrls=[],room=0;
+function lines(id,fallback){return document.getElementById(id).value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,8).length?document.getElementById(id).value.split('\n').map(x=>x.trim()).filter(Boolean).slice(0,8):fallback}
+function buildMuseum(){
+ const name=document.getElementById('theirName').value.trim()||'My favourite person';
+ const me=document.getElementById('yourName').value.trim()||'Someone who cares';
+ data={name,me,relation:document.getElementById('relation').value,opening:document.getElementById('opening').value.trim()||'I made a little world just for you.',letter:document.getElementById('letterText').value.trim()||'You make life a little brighter just by being in it. Thank you for being you. ♡',reasons:lines('reasons',['Your smile makes ordinary days brighter.','You make the little things feel special.','I am grateful for you.']),promises:lines('promises',['I will always cheer for you.','I will listen when you need me.','I will keep making memories with you.'])};
+ const files=[...document.getElementById('photos').files].slice(0,8);photoUrls.forEach(URL.revokeObjectURL);photoUrls=files.map(f=>URL.createObjectURL(f));
+ document.getElementById('welcomeTitle').textContent='For '+name+'.';
+ document.getElementById('welcomeText').textContent=data.opening;
+ document.getElementById('museumTitle').textContent='The Museum of '+(name==='My favourite person'?'Us':name);
+ document.getElementById('museumSubtitle').textContent='A little world, made by '+me+'.';
+ document.getElementById('finalTitle').textContent='Thank you for being you, '+name+'.';
+ document.getElementById('finalText').textContent='With love, '+me+' ♡';
+ document.getElementById('letter').textContent=data.letter+'\n\n— '+me;
+ const gallery=document.getElementById('gallery');gallery.innerHTML='';
+ if(photoUrls.length){photoUrls.forEach((url,i)=>{let card=document.createElement('div');card.className='photo';let img=document.createElement('img');img.src=url;let cover=document.createElement('div');cover.className='cover';cover.textContent='✧ Tap to reveal ✧';cover.onclick=()=>cover.remove();card.append(img,cover);gallery.append(card)})}
+ else {for(let i=0;i<3;i++){let card=document.createElement('div');card.className='photo';card.innerHTML='<div style="text-align:center;padding:20px;color:#805e75">♡<br><br><span style="font-size:14px">A favourite memory<br>waiting to be added</span></div>';gallery.append(card)}}
+ const puzzle=document.getElementById('puzzle');puzzle.innerHTML='';for(let i=0;i<9;i++){let b=document.createElement('button');b.className='piece';b.textContent='✦';b.onclick=()=>{b.textContent='♡';b.style.background='#f5dce8'};puzzle.append(b)}
+ const notes=document.getElementById('notes');notes.innerHTML='';data.reasons.forEach((t,i)=>{let n=document.createElement('div');n.className='note';n.textContent='♡  A little note · '+(i+1);n.onclick=()=>{n.textContent=t;n.classList.add('open')};notes.append(n)});
+ const pl=document.getElementById('promiseList');pl.innerHTML='';data.promises.forEach(t=>{let row=document.createElement('div');row.className='promise';let cb=document.createElement('input');cb.type='checkbox';row.append(cb,document.createTextNode(t));pl.append(row)});
+ document.getElementById('setup').classList.remove('active');document.getElementById('welcome').classList.add('active');
+}
+function enterMuseum(){document.getElementById('welcome').classList.remove('active');document.getElementById('museum').classList.add('active');go(0)}
+function go(n){room=n;document.querySelectorAll('.room').forEach((r,i)=>r.classList.toggle('active',i===n));document.getElementById('progress').style.width=(n/5*100)+'%';window.scrollTo({top:0,behavior:'smooth'})}
+function openLetter(){document.getElementById('letter').style.display='block';document.querySelector('.envelope').style.transform='scale(.96)';}
+function revealPuzzle(){document.querySelectorAll('.piece').forEach((p,i)=>{p.textContent=['♡','✧','♡','✦','♥','✦','♡','✧','♡'][i];p.style.background='#f3dce7'})}
+</script>
+</body></html>
